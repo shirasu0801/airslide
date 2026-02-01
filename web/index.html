@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AirSlide - エアホッケー</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- メニュー画面 -->
+        <div id="menu-screen" class="screen">
+            <h1>AirSlide</h1>
+            <p class="subtitle">エアホッケー</p>
+            <div class="menu-buttons">
+                <button class="menu-btn" data-level="0">初級</button>
+                <button class="menu-btn" data-level="1">中級</button>
+                <button class="menu-btn" data-level="2">上級</button>
+            </div>
+            <p class="instruction">マウスでマレットを操作してパックを打ち返そう！<br>7点先取で勝利</p>
+        </div>
+
+        <!-- ゲームオーバー画面 -->
+        <div id="gameover-screen" class="screen" style="display: none;">
+            <h2 id="result-text">YOU WIN!</h2>
+            <p id="final-score">7 - 3</p>
+            <button id="restart-btn" class="menu-btn">もう一度プレイ</button>
+        </div>
+
+        <!-- スコア表示 -->
+        <div id="score-display" style="display: none;">
+            <div class="score-row">
+                <span class="score-label">CPU</span>
+                <span id="cpu-score" class="score-value">0</span>
+            </div>
+            <div class="score-row">
+                <span class="score-label">YOU</span>
+                <span id="player-score" class="score-value">0</span>
+            </div>
+        </div>
+
+        <!-- ゴール演出 -->
+        <div id="goal-overlay" style="display: none;">
+            <span id="goal-text">GOAL!</span>
+        </div>
+    </div>
+
+    <script src="wasm/airhockey.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

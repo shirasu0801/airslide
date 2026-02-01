@@ -1,0 +1,3 @@
+C:/Users/PRO B850-P WIFI/game/airslide/wasm-build/CMakeFiles/airhockey.dir
+C:/Users/PRO B850-P WIFI/game/airslide/wasm-build/CMakeFiles/edit_cache.dir
+C:/Users/PRO B850-P WIFI/game/airslide/wasm-build/CMakeFiles/rebuild_cache.dir

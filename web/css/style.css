@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 600px;
+}
+
+#game-canvas {
+    display: block;
+    border: 4px solid #4a4a6a;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(100, 100, 200, 0.3);
+}
+
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(20, 20, 40, 0.95);
+    border-radius: 10px;
+}
+
+h1 {
+    color: #00d4ff;
+    font-size: 64px;
+    text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #8888aa;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.menu-buttons {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.menu-btn {
+    background: linear-gradient(135deg, #00d4ff 0%, #0088aa 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+.menu-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(0, 212, 255, 0.5);
+}
+
+.menu-btn:active {
+    transform: translateY(0);
+}
+
+.instruction {
+    color: #6666aa;
+    text-align: center;
+    line-height: 1.8;
+}
+
+#gameover-screen h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+#gameover-screen h2.win {
+    color: #00ff88;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+}
+
+#gameover-screen h2.lose {
+    color: #ff4466;
+    text-shadow: 0 0 20px rgba(255, 68, 102, 0.5);
+}
+
+#final-score {
+    color: #ffffff;
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+#score-display {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.score-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+.score-label {
+    color: #8888aa;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.score-value {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+#goal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+#goal-text {
+    font-size: 72px;
+    font-weight: bold;
+    color: #ffdd00;
+    text-shadow: 0 0 30px rgba(255, 221, 0, 0.8);
+    animation: goalPulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes goalPulse {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 850px) {
+    #game-container {
+        width: 100vw;
+        height: calc(100vw * 0.75);
+        max-height: 100vh;
+    }
+
+    #game-canvas {
+        width: 100%;
+        height: 100%;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .menu-btn {
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+
+    #score-display {
+        left: 10px;
+    }
+
+    .score-value {
+        font-size: 24px;
+    }
+}
